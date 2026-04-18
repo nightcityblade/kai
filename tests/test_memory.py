@@ -1904,6 +1904,25 @@ class TestGetStatsExtended:
         )
         assert stats.by_prompt_version == {"v3": 2, "v2": 1}
 
+    def test_by_prompt_version_coerces_existing_int_metadata(self):
+        stats = self._stats_with(
+            [
+                {
+                    "id": "1",
+                    "memory": "x",
+                    "score": 0.0,
+                    "metadata": {
+                        "source": "extracted",
+                        "tags": ["fact"],
+                        "confidence": 0.9,
+                        "prompt_version": 1,
+                    },
+                    "created_at": "",
+                }
+            ]
+        )
+        assert stats.by_prompt_version == {"1": 1}
+
     def test_empty_extracted_set_yields_none_confidence(self):
         """No extracted rows -> min/median/max are None (NOT 0.0) so
         the UI can render "n/a" rather than a misleading score."""

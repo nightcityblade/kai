@@ -586,6 +586,12 @@ class TestBuildStats:
         # Prompt versions sorted desc by count
         assert text.index("v3") < text.index("v2")
 
+    def test_renders_int_prompt_versions_from_existing_data(self):
+        stats = _stats(extracted_count=1, by_prompt_version={1: 1})
+        text, _ = memory_command._build_stats(stats)
+        assert "Prompt versions:" in text
+        assert "  1    1" in text
+
     def test_renders_n_a_for_missing_confidence(self):
         # If the memory.py invariant ever breaks (extracted_count > 0
         # but min/median/max are None), the stats screen must say
